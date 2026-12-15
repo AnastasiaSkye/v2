@@ -185,15 +185,26 @@ const isAllAttackStatus = () => (
     getAttacks().every(attack => isCurrentAttackStatus(attack) || isAttackWithName(attack, FALSE_ATTACK))
 );
 
-const isAttackEnd = (name) => {
+const getAttackByName = (name) => {
     const attack = getAttacks().find(attack => isAttackWithName(attack, name));
 
     if (!attack) {
         console.log('Не найдена атака', name);
-        return true;
     }
 
-    return isCurrentAttackEnd(attack);
+    return attack;
+}
+
+const isAttackEnd = (name) => {
+    const attack = getAttackByName(name);
+
+    return Boolean( attack && isCurrentAttackEnd(attack));
+}
+
+const isAttackDisabled = (name) => {
+    const attack = getAttackByName(name);
+
+    return Boolean( attack && isCurrentAttackDisabled(attack));
 }
 
 const isNotEffectiveAttack = (attack) => {
@@ -466,7 +477,7 @@ const catchPokemon = async (falseAttackPokemon, hypnosisPokemon, pokeballName = 
     if (!isFalseAttackImmune) {
         await replace(falseAttackPokemon);
 
-        while (!isOneHP(true) && !isAttackEnd(FALSE_ATTACK)) {
+        while (!isOneHP(true) && !isAttackEnd(FALSE_ATTACK) && (!isCanAttack() || !isAttackDisabled(FALSE_ATTACK))) {
             console.log('catchPokemon цикл 1');
 
             if (isWin()) {
@@ -518,12 +529,12 @@ const catchPokemon = async (falseAttackPokemon, hypnosisPokemon, pokeballName = 
         }
 
         if (isCanAttack()) {
-            if (!isFalseAttackImmune && !isOneHP(true) && !isAttackEnd(FALSE_ATTACK)) {
+            if (!isFalseAttackImmune && !isOneHP(true) && !isAttackEnd(FALSE_ATTACK) && !isAttackDisabled(FALSE_ATTACK)) {
                 tryAttack(FALSE_ATTACK);
                 continue;
             }
 
-            if (!isSleep(true) && !isAttackEnd(HYPNOSIS_ATTACK)) {
+            if (!isSleep(true) && !isAttackEnd(HYPNOSIS_ATTACK) && !isAttackDisabled(HYPNOSIS_ATTACK)) {
                 tryAttack(HYPNOSIS_ATTACK);
                 continue;
             }
