@@ -1,0 +1,108 @@
+// ==UserScript==
+// @name         start-game2
+// @namespace    http://tampermonkey.net/
+// @version      2025-12-19
+// @description  try to take over the world!
+// @author       You
+// @match        https://www.pokemonologia.com/play
+// @icon         https://www.google.com/s2/favicons?sz=64&domain=pokemonologia.com
+// @grant        none
+// @run-at       document-end
+// @require      https://mega-orel.ru/v2/utils.js
+// @require      https://mega-orel.ru/v2/constants.js
+// @require      https://mega-orel.ru/v2/common.js
+// @require      https://mega-orel.ru/v2/clan.js
+// @require      https://mega-orel.ru/v2/battle.js
+// @require      https://mega-orel.ru/v2/nursery.js
+// @require      https://mega-orel.ru/v2/take-pokemon.js
+// @require      https://mega-orel.ru/v2/fair.js
+// ==/UserScript==
+
+(function() {
+    const locations = [
+        'Покецентр',
+        'Алабастия',
+        'Виридиан',
+        'Пьютер',
+        'Церулин',
+        'Вермилион',
+        'Лавендер',
+        'Целадон',
+        'Фуксия',
+        'Нью-Барк',
+        'Голденрод',
+        'Блэкторн',
+        'Маршрут 34',
+        'Маршрут 43',
+        'Серебряная гора',
+        //'Ярмарочная площадка'
+    ];
+
+    const OLD_POKEMON_LIST = ['Мэджикарп'];
+    const COMMON_POKEMON_LIST = [
+        'Клефэйри', /*'Вульпикс', */'Гастли', 'Тангела', 'Иви', 'Трапинч', 'Банири', 'Коттони', 'Фомантис', 'Эплин',
+        'Пикачу', 'Абра', 'Слоупок', 'Снизл', 'Фриллиш', 'Глайгер',
+    ];
+    const IVENT_POKEMON_LIST = [];
+
+
+    const start = async () => {
+        await waitLoading();
+
+        refactorStyle();
+
+        replaceAva();
+
+        getClanQuest();
+
+        handleMessage();
+
+        getFind();
+
+        createHeaderButtons({
+            buttons: [
+                { label: 'Сортировка', onClick: () => createCheckWindow({
+                        pokemonList: [...COMMON_POKEMON_LIST, ...IVENT_POKEMON_LIST],
+                        rareGirlsPokemonList: RARE_GIRLS_POKEMON_LIST,
+                        rareBoysPokemonList: RARE_BOYS_POKEMON_LIST,
+                        fairPokemonList: FAIR_POKEMON_LIST,
+                    }) },
+                { label: 'Спарить', onClick: () => createGetPairWindow({
+                        pokemonList: [...COMMON_POKEMON_LIST, ...OLD_POKEMON_LIST, 'Бульбазавр', 'Чикорита', 'Трико', 'Сквиртл', 'Тотодайл', 'Попплио'],
+                        rareGirlsPokemonList: RARE_GIRLS_POKEMON_LIST,
+                        rareBoysPokemonList: RARE_BOYS_POKEMON_LIST,
+                        rarePokemonList: [...RARE_POKEMON_LIST, ...STARTER_POKEMON_LIST],
+                        fairPokemonList: FAIR_POKEMON_LIST,
+                        allowedShiny: true,
+                        isMakeEggs: true,
+                    }) },
+                { label: 'Фарм', onClick: () => goActions() },
+                { label: 'Локация', onClick: () => createWindow({
+                        buttons: locations.map(loc => ({
+                            label: loc,
+                            onClick: () => goTo(loc, true),
+                        }))
+                    }) },
+                { label: 'Автобой', onClick: () => createBattleWindow({
+                        breakLvl: 85,
+                        upToLvlPokemon: 'Лайрон',
+                        evolvePokemon: 'Клеффа',
+                        ultraBallPokemonList: ['Иви'],
+                        rarePokemonList: [...RARE_POKEMON_LIST],
+                        rareGirlPokemonList: STARTER_POKEMON_LIST,
+                        catchPokemonList: [...COMMON_POKEMON_LIST, ...IVENT_POKEMON_LIST, ...QUEST_POKEMON_LIST, ...ESCAPED_POKEMON_LIST],
+                        fairPokemonList: FAIR_POKEMON_LIST,
+                        falseAttackPokemon: 'Смиргл',
+                        hypnosisPokemon: 'Смиргл',
+                        toxicPokemon: 'Ноктарион',
+                        pickUpPokemon: 'Ноктарион',
+                        isWithAction: true
+                    }) },
+                { label: '2', onClick: () => takePokemons(['Кража', 'Фарм', 'Смиргл', 'Ноктарион']) },
+                { label: '1', onClick: () => takePokemons(['Веста', 'Ноктарион', 'Астерион', 'Фаэлия', 'Сбор', 'Титания']) },
+            ]
+        })
+    }
+
+    start();
+})();
