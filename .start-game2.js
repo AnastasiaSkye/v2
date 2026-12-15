@@ -8,14 +8,14 @@
 // @icon         https://www.google.com/s2/favicons?sz=64&domain=pokemonologia.com
 // @grant        none
 // @run-at       document-end
-// @require      https://mega-orel.ru/v2/utils.js
-// @require      https://mega-orel.ru/v2/constants.js
-// @require      https://mega-orel.ru/v2/common.js
-// @require      https://mega-orel.ru/v2/clan.js
-// @require      https://mega-orel.ru/v2/battle.js
-// @require      https://mega-orel.ru/v2/nursery.js
-// @require      https://mega-orel.ru/v2/take-pokemon.js
-// @require      https://mega-orel.ru/v2/fair.js
+// @require      https://raw.githubusercontent.com/AnastasiaSkye/v2/master/utils.js
+// @require      https://raw.githubusercontent.com/AnastasiaSkye/v2/master/constants.js
+// @require      https://raw.githubusercontent.com/AnastasiaSkye/v2/master/common.js
+// @require      https://raw.githubusercontent.com/AnastasiaSkye/v2/master/clan.js
+// @require      https://raw.githubusercontent.com/AnastasiaSkye/v2/master/battle.js
+// @require      https://raw.githubusercontent.com/AnastasiaSkye/v2/master/nursery.js
+// @require      https://raw.githubusercontent.com/AnastasiaSkye/v2/master/take-pokemon.js
+// @require      https://raw.githubusercontent.com/AnastasiaSkye/v2/master/fair.js
 // ==/UserScript==
 
 (function() {
