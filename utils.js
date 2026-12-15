@@ -909,7 +909,7 @@ const refactorStyle = () => {
             z-index: 0 !important;
         }
         .battle {
-            font-family: Roboto !important;
+            font-family: Roboto,Verdana,sans-serif !important;
         }
         div.absolute.inset-0.z-20.flex.flex-col.items-center.justify-between.overflow-hidden.text-white {
             z-index: 0 !important;
