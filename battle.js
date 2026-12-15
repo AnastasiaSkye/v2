@@ -19,6 +19,8 @@ const POKEBALL = 'Покебол';
 const ULTRABALL = 'Ультрабол';
 const TECHNOBALL = 'Технобол';
 
+const TWIST = 'Покрутить';
+
 let prevTime;
 let sumTime = 0;
 let countBattles = 0;
@@ -624,6 +626,9 @@ const goActions = async () => {
         const nextLocation = locations[i + 1];
         while (true) {
             if (!isBattleStart() && (getLocation() === location) && !status) {
+                if (getButton(TWIST)) {
+                    await clickButton(TWIST);
+                }
                 const isSuccess = await tryUseAction();
                 if (!isSuccess) {
                     break;
