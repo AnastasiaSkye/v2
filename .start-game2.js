@@ -15,6 +15,7 @@
 // @require      https://raw.githubusercontent.com/AnastasiaSkye/v2/master/battle.js
 // @require      https://raw.githubusercontent.com/AnastasiaSkye/v2/master/nursery.js
 // @require      https://raw.githubusercontent.com/AnastasiaSkye/v2/master/take-pokemon.js
+// @require      https://raw.githubusercontent.com/AnastasiaSkye/v2/master/garden.js
 // @require      https://raw.githubusercontent.com/AnastasiaSkye/v2/master/fair.js
 // ==/UserScript==
 
@@ -30,7 +31,7 @@
         'Целадон',
         'Фуксия',
         'Нью-Барк',
-        'Голденрод',
+        'Оливин',
         'Блэкторн',
         'Маршрут 34',
         'Маршрут 43',
@@ -61,6 +62,7 @@
 
         createHeaderButtons({
             buttons: [
+                { label: 'Сад', onClick: () => makeGarden() },
                 { label: 'Сортировка', onClick: () => createCheckWindow({
                         pokemonList: [...COMMON_POKEMON_LIST, ...IVENT_POKEMON_LIST],
                         rareGirlsPokemonList: RARE_GIRLS_POKEMON_LIST,

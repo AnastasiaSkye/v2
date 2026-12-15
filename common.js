@@ -9,15 +9,15 @@ const getElementByText = (selector, text, el = document) => {
         .find(el => el.textContent.includes(text));
 }
 
-const getButton = (name) => (
-    getElementByText('button', name)
+const getButton = (name, selector = '') => (
+    getElementByText(`button${selector}`, name)
 )
 
-const clickButton = async (name) => {
-    while (!getButton(name) || getButton(name).disabled) {
+const clickButton = async (name, selector) => {
+    while (!getButton(name, selector) || getButton(name, selector).disabled) {
         await sleep(SHORT_DELAY);
     }
-    getButton(name).click();
+    getButton(name, selector).click();
     console.log('clickButton', name);
     await sleep(SHORT_DELAY);
 }
