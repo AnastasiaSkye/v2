@@ -348,7 +348,7 @@ const getPair = async (name, girlMinGen, boyMinGen, allowedShiny, isMakeEggs) =>
 
         for (const pair of pairs) {
             await openNursery();
-            const count1 = await takeFromNursery({
+            await takeFromNursery({
                 gencode: pair.girl.gencode,
                 number: pair.girl.name,
                 sex: Sex.GIRL,
@@ -356,7 +356,7 @@ const getPair = async (name, girlMinGen, boyMinGen, allowedShiny, isMakeEggs) =>
                 allowedShiny
             });
 
-            const count2 = await takeFromNursery({
+            await takeFromNursery({
                 gencode: pair.boy.gencode,
                 number: pair.boy.name,
                 sex: Sex.BOY,
@@ -380,7 +380,7 @@ const getPair = async (name, girlMinGen, boyMinGen, allowedShiny, isMakeEggs) =>
         const good = await clean(girlMinGen, boyMinGen, oldPokemonName);
 
         for (let i = 1; i <= good; i++) {
-            if (i === good) {
+            if (getTeam().length === 1) {
                 await openNursery();
                 await takeFromNursery({
                     name: oldPokemonName
