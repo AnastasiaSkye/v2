@@ -200,13 +200,13 @@ const getAttackByName = (name) => {
 const isAttackEnd = (name) => {
     const attack = getAttackByName(name);
 
-    return Boolean( attack && isCurrentAttackEnd(attack));
+    return attack ? isCurrentAttackEnd(attack) : true;
 }
 
 const isAttackDisabled = (name) => {
     const attack = getAttackByName(name);
 
-    return Boolean( attack && isCurrentAttackDisabled(attack));
+    return  attack ? isCurrentAttackDisabled(attack) : true;
 }
 
 const isNotEffectiveAttack = (attack) => {
