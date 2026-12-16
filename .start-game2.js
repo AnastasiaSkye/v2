@@ -62,7 +62,7 @@
 
         createHeaderButtons({
             buttons: [
-                { label: 'Сад', onClick: () => makeGarden() },
+                { label: 'Сад', onClick: () => makeGarden('очень сладкое + очень горькое + очень сухое') },
                 { label: 'Сортировка', onClick: () => createCheckWindow({
                         pokemonList: [...COMMON_POKEMON_LIST, ...IVENT_POKEMON_LIST],
                         rareGirlsPokemonList: RARE_GIRLS_POKEMON_LIST,

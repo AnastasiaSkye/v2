@@ -1,4 +1,4 @@
-const makeGarden = async (seeds = ['острое', 'острое', 'острое']) => {
+const makeGarden = async (seeds = 'острое + острое + острое') => {
     await waitLoading();
 
     await goTo('Ягодный сад');
@@ -12,7 +12,7 @@ const makeGarden = async (seeds = ['острое', 'острое', 'острое
             await sleep(SHORT_DELAY);
         }
 
-        for (let seed of seeds) {
+        for (let seed of seeds.split(' + ')) {
             if (!getButton(seed) || getButton(seed).disabled) {
                 console.log('Нет семечка', seed);
                 break;
