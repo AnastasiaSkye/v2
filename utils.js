@@ -889,8 +889,7 @@ const handleMessage = async () => {
 // ~~~~~~~~~~ Окно ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 
-//document.querySelector('div.absolute.z-20[style="background: linear-gradient(rgb(255, 87, 34) 0%, rgb(255, 152, 0) 50%, rgb(255, 235, 59) 100%);"]')
-const refactorStyle = () => {
+const refactorStyle = async () => {
     const style = document.createElement('style');
 
     style.textContent = `
@@ -914,6 +913,12 @@ const refactorStyle = () => {
     `;
 
     document.head.appendChild(style);
+
+    await sleep(1000);
+
+    if (document.querySelector('.absolute.bottom-2')) {
+        document.querySelector('.absolute.bottom-2').style = 'display: none';
+    }
 }
 
 const replaceAva = async () => {
