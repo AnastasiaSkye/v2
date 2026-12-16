@@ -560,6 +560,13 @@ const getNext = () => {
     }
 }
 
+const waitInNursery = async () => {
+    while (document.querySelector('section.overflow-hidden ul')?.className.includes('opancity-50')) {
+        await sleep(SHORT_DELAY);
+    }
+    await sleep(LONG_DELAY);
+}
+
 const clickNext = async () => {
     const next = getNext();
 
@@ -568,10 +575,7 @@ const clickNext = async () => {
     }
 
     next.click();
-    while (document.querySelector('section.overflow-hidden ul').className.includes('opancity-50')) {
-        await sleep(SHORT_DELAY);
-    }
-    await sleep(LONG_DELAY);
+    await waitInNursery();
     return true;
 }
 
@@ -618,10 +622,7 @@ const searchInNursery = async ({
 
     fillInput({placeholder: 'Имя или номер покемона...', text: value});
     await waitLoading();
-    while (document.querySelector('section.overflow-hidden ul').className.includes('opancity-50')) {
-        await sleep(SHORT_DELAY);
-    }
-    await sleep(LONG_DELAY);
+    await waitInNursery();
 
     if (minLvl || maxLvl || letter || ability || !allowedShiny) {
         if (!getButton('Добавить фильтр')) {
@@ -657,11 +658,7 @@ const searchInNursery = async ({
             await clickButton('без окраса')
         }
         await clickButton('Добавить фильтр');
-        await waitLoading();
-        while (document.querySelector('section.overflow-hidden ul').className.includes('opancity-50')) {
-            await sleep(SHORT_DELAY);
-        }
-        await sleep(LONG_DELAY);
+        await waitInNursery();
     }
 
     return filters;
