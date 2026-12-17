@@ -124,8 +124,16 @@ const go = async (path) => {
                 await stopBattle(true);
 
                 console.log('go wait 2', location);
-                await clickButton(location);
-                await waitLoading();
+                while ((!getButton(location) || getButton(location).disabled) && getLocation() !== location) {
+                    await sleep(SHORT_DELAY);
+                }
+                const button = getButton(location);
+                if (button) {
+                    button.click();
+                    console.log('clickButton', name);
+                    await sleep(SHORT_DELAY);
+                    await waitLoading();
+                }
             }
         }
     }
