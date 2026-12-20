@@ -642,6 +642,20 @@ const goActions = async () => {
     }
 };
 
+const goActionsKJ = async () => {
+    await waitLoading();
+
+    const location = getLocation();
+
+    await goTo(ACTIONS_LOCATIONS['Канто'][0]);
+    await goActions();
+
+    await goTo(ACTIONS_LOCATIONS['Джото'][0]);
+    await goActions();
+
+    await goTo(location);
+}
+
 const battle = async ({
                           label = COMMON_TEXT,
                           breakLvl,

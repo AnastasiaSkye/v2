@@ -69,7 +69,7 @@
                         fairPokemonList: FAIR_POKEMON_LIST,
                     }) },
                 { label: 'Спарить', onClick: () => createGetPairWindow({
-                        pokemonList: [...COMMON_POKEMON_LIST, ...OLD_POKEMON_LIST, 'Бульбазавр', 'Чикорита', 'Трико', 'Сквиртл', 'Тотодайл', 'Попплио'],
+                        pokemonList: [...COMMON_POKEMON_LIST, ...OLD_POKEMON_LIST, 'Бульбазавр', 'Чикорита', 'Трико', 'Фриллиш', 'Сквиртл', 'Тотодайл', 'Попплио'],
                         rareGirlsPokemonList: RARE_GIRLS_POKEMON_LIST,
                         rareBoysPokemonList: RARE_BOYS_POKEMON_LIST,
                         rarePokemonList: [...RARE_POKEMON_LIST, ...STARTER_POKEMON_LIST],
@@ -77,7 +77,7 @@
                         allowedShiny: true,
                         isMakeEggs: true,
                     }) },
-                { label: 'Фарм', onClick: () => goActions() },
+                { label: 'Фарм', onClick: () => goActionsKJ() },
                 { label: 'Локация', onClick: () => createWindow({
                         buttons: locations.map(loc => ({
                             label: loc,
