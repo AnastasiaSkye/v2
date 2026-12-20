@@ -39,6 +39,12 @@ const openProfile = async () => {
     await waitForVisible('div.bg-bg-whitesmoke');
 }
 
+const openSettings = async () => {
+    await clickAriaLabel(`Профиль игрока ${getAccountName()}`);
+    await clickButton('Настройки');
+    await waitForVisible('div.bg-bg-whitesmoke');
+}
+
 const getRegionName = async () => {
     await openProfile();
     await waitForVisible('div.bg-bg-whitesmoke span.bg-health-high');
@@ -993,49 +999,3 @@ const createHeaderButtons = async ({buttons = []}) => {
         nav.prepend(button);
     });
 };
-
-/*
-const SHORT_DELAY = 200;
-
-const sleep = ms => new Promise(r => setTimeout(r, ms));
-
-const fillInput = ({placeholder, ariaLabel, text}) => {
-    const selector = placeholder ? `[placeholder="${placeholder}"]` : `[aria-label="${ariaLabel}"]`
-    const input = document.querySelector(`input${selector}`);
-    const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
-    setter.call(input, text)
-
-    const event = new Event('input', { bubbles: true});
-    input.dispatchEvent(event);
-}
-
-const getElementByText = (selector, text, el = document) => {
-    return Array.from(el.querySelectorAll(selector))
-        .find(el => el.textContent.includes(text));
-}
-
-const getButton = (name) => (
-    getElementByText('button', name)
-)
-
-const clickButton = async (name) => {
-    while (!getButton(name) || getButton(name).disabled) {
-        await sleep(SHORT_DELAY);
-    }
-    getButton(name).click();
-    console.log('clickButton', name);
-    await sleep(SHORT_DELAY);
-}
-
-const transfer = async (pokemonList) => {
-    for (let pokemon of pokemonList) {
-        fillInput({ placeholder: 'ID покемона, 24 символа', text: pokemon });
-        await clickButton('Проверить');
-        await clickButton('Перенести в питомник');
-        while (getButton('Переносим')) {
-            await sleep(SHORT_DELAY);
-        }
-        await sleep(500);
-    }
-}
-*/

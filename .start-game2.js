@@ -15,6 +15,7 @@
 // @require      https://raw.githubusercontent.com/AnastasiaSkye/v2/master/battle.js
 // @require      https://raw.githubusercontent.com/AnastasiaSkye/v2/master/nursery.js
 // @require      https://raw.githubusercontent.com/AnastasiaSkye/v2/master/take-pokemon.js
+// @require      https://raw.githubusercontent.com/AnastasiaSkye/v2/master/transfer.js
 // @require      https://raw.githubusercontent.com/AnastasiaSkye/v2/master/garden.js
 // @require      https://raw.githubusercontent.com/AnastasiaSkye/v2/master/fair.js
 // ==/UserScript==
@@ -33,17 +34,14 @@
         'Нью-Барк',
         'Оливин',
         'Блэкторн',
-        'Маршрут 34',
-        'Маршрут 43',
-        'Серебряная гора',
         //'Ярмарочная площадка'
     ];
 
-    const OLD_POKEMON_LIST = ['Мэджикарп'];
     const COMMON_POKEMON_LIST = [
-        'Клефэйри', /*'Вульпикс', */'Гастли', 'Тангела', 'Иви', 'Трапинч', 'Банири', 'Коттони', 'Фомантис', 'Эплин',
-        'Пикачу', 'Абра', 'Слоупок', 'Снизл', 'Фриллиш', 'Глайгер',
+        'Пикачу', 'Клефэйри', /*'Вульпикс', */'Абра', 'Слоупок', 'Гастли', 'Тангела', 'Иви', 'Глайгер', 'Снизл',
+        'Трапинч', 'Банири', 'Коттони', 'Фомантис', 'Эплин',
     ];
+    const OLD_POKEMON_LIST = ['Мэджикарп'];
     const IVENT_POKEMON_LIST = [];
 
 
@@ -63,6 +61,7 @@
         createHeaderButtons({
             buttons: [
                 { label: 'Сад', onClick: () => makeGarden('очень сладкое + очень горькое + очень сухое') },
+                { label: 'Перенести', onClick: () => transfer() },
                 { label: 'Сортировка', onClick: () => createCheckWindow({
                         pokemonList: [...COMMON_POKEMON_LIST, ...IVENT_POKEMON_LIST],
                         rareGirlsPokemonList: RARE_GIRLS_POKEMON_LIST,
