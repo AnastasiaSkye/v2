@@ -3730,7 +3730,183 @@ const FAIR = [
     },
 ];
 
+const EVENT =  [
+    {
+        'id': 1,
+        'name': 'Новогодняя Алабастия',
+        'connections': [
+            {
+                'label': 'Лаборатория профессора Оука',
+                'targetId': 2
+            },
+            {
+                'label': 'Площадь Рождества',
+                'targetId': 3
+            }
+        ]
+    },
+    {
+        'id': 2,
+        'name': 'Лаборатория профессора Оука',
+        'connections': [
+            {
+                'label': 'Новогодняя Алабастия',
+                'targetId': 1
+            }
+        ]
+    },
+    {
+        'id': 3,
+        'name': 'Площадь Рождества',
+        'connections': [
+            {
+                'label': 'Новогодняя Алабастия',
+                'targetId': 1
+            },
+            {
+                'label': 'Покецентр',
+                'targetId': 4
+            },
+            {
+                'label': 'Дом Санты',
+                'targetId': 5
+            },
+            {
+                'label': 'Волшебный мост',
+                'targetId': 6
+            },
+            {
+                'label': 'Фабрика игрушек',
+                'targetId': 7
+            },
+            {
+                'label': 'Магазинчик печенья',
+                'targetId': 8
+            },
+            {
+                'label': 'Ворота в Лапландию',
+                'targetId': 9
+            },
+            {
+                'label': 'Замёрзший вулкан',
+                'targetId': 10
+            }
+        ]
+    },
+    {
+        'id': 4,
+        'name': 'Покецентр',
+        'connections': [
+            {
+                'label': 'Площадь Рождества',
+                'targetId': 3
+            }
+        ]
+    },
+    {
+        'id': 5,
+        'name': 'Дом Санты',
+        'connections': [
+            {
+                'label': 'Площадь Рождества',
+                'targetId': 3
+            },
+            {
+                'label': 'Кабинет Санты',
+                'targetId': null
+            }
+        ]
+    },
+    {
+        'id': 6,
+        'name': 'Волшебный мост',
+        'connections': [
+            {
+                'label': 'Площадь Рождества',
+                'targetId': 3
+            },
+            {
+                'label': 'Осквернённое кладбище',
+                'targetId': null
+            }
+        ]
+    },
+    {
+        'id': 7,
+        'name': 'Фабрика игрушек',
+        'connections': [
+            {
+                'label': 'Площадь Рождества',
+                'targetId': 3
+            }
+        ]
+    },
+    {
+        'id': 8,
+        'name': 'Магазинчик печенья',
+        'connections': [
+            {
+                'label': 'Площадь Рождества',
+                'targetId': 3
+            }
+        ]
+    },
+    {
+        'id': 9,
+        'name': 'Ворота в Лапландию',
+        'connections': [
+            {
+                'label': 'Площадь Рождества',
+                'targetId': 3
+            },
+            {
+                'label': 'Замёрзший лес',
+                'targetId': 11
+            }
+        ]
+    },
+    {
+        'id': 10,
+        'name': 'Замёрзший вулкан',
+        'connections': [
+            {
+                'label': 'Площадь Рождества',
+                'targetId': 3
+            }
+        ]
+    },
+    {
+        'id': 11,
+        'name': 'Замёрзший лес',
+        'connections': [
+            {
+                'label': 'Ворота в Лапландию',
+                'targetId': 9
+            },
+            {
+                'label': 'Ледяное озеро',
+                'targetId': 12
+            },
+            {
+                'label': 'Обледенелая пещера',
+                'targetId': null
+            }
+        ]
+    },
+    {
+        'id': 12,
+        'name': 'Ледяное озеро',
+        'connections': [
+            {
+                'label': 'Замёрзший лес',
+                'targetId': 11
+            }
+        ]
+    }
+];
+
 const REGIONS = {
+    'Ивент': EVENT,
     'Ярмарка': FAIR,
     'Канто': KANTO,
     'Джото': JOHTO

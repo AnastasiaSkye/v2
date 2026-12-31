@@ -18,8 +18,8 @@
 
     const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-    const getTextContent = (selector = 'body') => (
-        document.querySelector(selector).textContent
+    const isTextContentIncludes = (text) => (
+        document.querySelector('body')?.textContent.includes(text)
     )
 
     const getElementByText = (selector, text, el = document) => {
@@ -87,31 +87,7 @@
 
     const getMoveButtons = () => Array.from(getLocationBlock().querySelectorAll('div:nth-child(2) > button'));
 
-    //let map = [];
-    let map = [
-        {
-            'id': 1,
-            'name': 'Нью-Барк',
-            'connections': [
-                {
-                    'label': 'Лаборатория Элма',
-                    'targetId': null
-                },
-                {
-                    'label': 'Маршрут 29',
-                    'targetId': null
-                },
-                {
-                    'label': 'Маршрут 27',
-                    'targetId': 0
-                },
-                {
-                    'label': 'Водопады Тодзё',
-                    'targetId': 0
-                }
-            ]
-        }
-    ]
+    let map = [];
     let nextId = map.length + 1;
 
     const getMapLocation = (map, location) => (
@@ -141,8 +117,8 @@
         return location;
     };
 
-    //let previousLocation = createMapLocation();
-    //map = [previousLocation];
+    let previousLocation = createMapLocation();
+    map = [previousLocation];
 
     const getMoveButton = (label) => (
         getMoveButtons().find(button => button.textContent.trim() === label)
@@ -242,6 +218,7 @@
                 );
 
                 if (!locationWithUnknownConnection) {
+                    console.log('locationWithUnknownConnection', JSON.stringify(map))
                     break;
                 }
 
@@ -288,7 +265,8 @@
                 }
 
                 previousLocation = createMapLocation();
-            } catch {
+            } catch (error) {
+                console.log(error);
                 console.log(JSON.stringify(map, null, 2));
                 break;
             }
