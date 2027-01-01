@@ -276,6 +276,29 @@ const goTo = async (location = 'Алабастия', checkRegion) => {
         return;
     }
 
+    if (currentMap === EVENT && !isLocationInMap(EVENT, location)) {
+        await goTo('Новогодняя Алабастия');
+        await clickButton('Мадемуазель Адора');
+        await clickButton('Дальше');
+        await clickButton('Да, верни меня');
+        await waitLoading();
+        await sleep(LONG_DELAY);
+        await goTo(location, true);
+
+        return;
+    }
+
+    if (currentMap !== EVENT && isLocationInMap(EVENT, location)) {
+        await clickButton('Радужные врата');
+        await clickButton('Дальше');
+        await clickButton('В новогоднюю Алабастию');
+        await waitLoading();
+        await sleep(LONG_DELAY);
+        await goTo(location, true);
+
+        return;
+    }
+
     if (currentMap === FAIR && !isLocationInMap(FAIR, location)) {
         await goTo(FAIR_LOCATION);
         await go(['Покинуть ярмарку']);
