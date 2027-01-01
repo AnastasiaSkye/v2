@@ -3733,35 +3733,11 @@ const FAIR = [
 const EVENT =  [
     {
         'id': 1,
-        'name': 'Новогодняя Алабастия',
-        'connections': [
-            {
-                'label': 'Лаборатория профессора Оука',
-                'targetId': 2
-            },
-            {
-                'label': 'Площадь Рождества',
-                'targetId': 3
-            }
-        ]
-    },
-    {
-        'id': 2,
-        'name': 'Лаборатория профессора Оука',
-        'connections': [
-            {
-                'label': 'Новогодняя Алабастия',
-                'targetId': 1
-            }
-        ]
-    },
-    {
-        'id': 3,
         'name': 'Площадь Рождества',
         'connections': [
             {
                 'label': 'Новогодняя Алабастия',
-                'targetId': 1
+                'targetId': 2
             },
             {
                 'label': 'Покецентр',
@@ -3794,12 +3770,40 @@ const EVENT =  [
         ]
     },
     {
+        'id': 2,
+        'name': 'Новогодняя Алабастия',
+        'connections': [
+            {
+                'label': 'Лаборатория профессора Оука',
+                'targetId': 3
+            },
+            {
+                'label': 'Площадь Рождества',
+                'targetId': 1
+            }
+        ]
+    },
+    {
+        'id': 3,
+        'name': 'Лаборатория профессора Оука',
+        'connections': [
+            {
+                'label': 'Новогодняя Алабастия',
+                'targetId': 2
+            }
+        ]
+    },
+    {
         'id': 4,
         'name': 'Покецентр',
         'connections': [
             {
                 'label': 'Площадь Рождества',
-                'targetId': 3
+                'targetId': 1
+            },
+            {
+                'label': 'Открыть питомник',
+                'targetId': 4
             }
         ]
     },
@@ -3809,11 +3813,11 @@ const EVENT =  [
         'connections': [
             {
                 'label': 'Площадь Рождества',
-                'targetId': 3
+                'targetId': 1
             },
             {
                 'label': 'Кабинет Санты',
-                'targetId': null
+                'targetId': 11
             }
         ]
     },
@@ -3823,11 +3827,11 @@ const EVENT =  [
         'connections': [
             {
                 'label': 'Площадь Рождества',
-                'targetId': 3
+                'targetId': 1
             },
             {
                 'label': 'Осквернённое кладбище',
-                'targetId': null
+                'targetId': 12
             }
         ]
     },
@@ -3837,7 +3841,7 @@ const EVENT =  [
         'connections': [
             {
                 'label': 'Площадь Рождества',
-                'targetId': 3
+                'targetId': 1
             }
         ]
     },
@@ -3847,7 +3851,7 @@ const EVENT =  [
         'connections': [
             {
                 'label': 'Площадь Рождества',
-                'targetId': 3
+                'targetId': 1
             }
         ]
     },
@@ -3857,11 +3861,11 @@ const EVENT =  [
         'connections': [
             {
                 'label': 'Площадь Рождества',
-                'targetId': 3
+                'targetId': 1
             },
             {
                 'label': 'Замёрзший лес',
-                'targetId': 11
+                'targetId': 13
             }
         ]
     },
@@ -3871,12 +3875,32 @@ const EVENT =  [
         'connections': [
             {
                 'label': 'Площадь Рождества',
-                'targetId': 3
+                'targetId': 1
             }
         ]
     },
     {
         'id': 11,
+        'name': 'Кабинет Санты',
+        'connections': [
+            {
+                'label': 'Дом Санты',
+                'targetId': 5
+            }
+        ]
+    },
+    {
+        'id': 12,
+        'name': 'Осквернённое кладбище',
+        'connections': [
+            {
+                'label': 'Волшебный мост',
+                'targetId': 6
+            }
+        ]
+    },
+    {
+        'id': 13,
         'name': 'Замёрзший лес',
         'connections': [
             {
@@ -3885,21 +3909,31 @@ const EVENT =  [
             },
             {
                 'label': 'Ледяное озеро',
-                'targetId': 12
+                'targetId': 14
             },
             {
                 'label': 'Обледенелая пещера',
-                'targetId': null
+                'targetId': 15
             }
         ]
     },
     {
-        'id': 12,
+        'id': 14,
         'name': 'Ледяное озеро',
         'connections': [
             {
                 'label': 'Замёрзший лес',
-                'targetId': 11
+                'targetId': 13
+            }
+        ]
+    },
+    {
+        'id': 15,
+        'name': 'Обледенелая пещера',
+        'connections': [
+            {
+                'label': 'Замёрзший лес',
+                'targetId': 13
             }
         ]
     }
