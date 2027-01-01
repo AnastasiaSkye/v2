@@ -63,7 +63,7 @@ const isBattleStart = () => (
 )
 
 const isBattleGoingOn = () => (
-    isBattleStart() && isCanAttack()
+    isBattleStart() && isCanAttack() && getName(true)
 )
 
 const isLoseFinally = () => (
